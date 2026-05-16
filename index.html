@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Para mi niña tikita ❤️ Te amo Sara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a0a1a 0%, #1a1a2e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Georgia', system-ui, sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .card-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(10, 10, 25, 0.65);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 80, 120, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 100, 130, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .cover {
+            padding: 28px 22px 38px 22px;
+            text-align: center;
+            background: rgba(8, 8, 20, 0.7);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .cover.hidden {
+            display: none;
+        }
+
+        .image-wrapper {
+            margin-bottom: 20px;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(255, 90, 120, 0.3);
+        }
+
+        .cover-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .cover-img:hover {
+            transform: scale(1.02);
+        }
+
+        .greeting {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFB7C5, #FF6A88, #FF3B5C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            margin: 18px 0 12px 0;
+        }
+
+        .sub {
+            color: #ffb7c5;
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 28px;
+            border-top: 1px dashed rgba(255, 110, 130, 0.5);
+            display: inline-block;
+            padding-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        .press-btn {
+            background: linear-gradient(95deg, #ff2e5c, #ff4d6d);
+            border: none;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 14px 38px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 2px;
+            box-shadow: 0 0 12px rgba(255, 60, 90, 0.7), 0 5px 10px rgba(0, 0, 0, 0.3);
+            transition: 0.2s linear;
+            width: 70%;
+            max-width: 260px;
+            margin-top: 12px;
+        }
+
+        .press-btn:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #ff1f4a, #ff385c);
+            box-shadow: 0 0 20px #ff3366;
+        }
+
+        .press-btn:active {
+            transform: scale(0.96);
+        }
+
+        .letter-content {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 26px 28px;
+            color: #fdeef4;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 32px;
+            margin: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #ff4d6d #2a1a2a;
+            display: none;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.5;
+            border: 1px solid rgba(255, 100, 120, 0.4);
+            text-align: left;
+        }
+
+        .letter-content.show {
+            display: block;
+            animation: fadeSlideUp 0.7s ease-out;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            font-weight: 450;
+        }
+
+        .letter-content strong {
+            color: #ff7b9c;
+            font-weight: 600;
+        }
+
+        .firma {
+            margin-top: 20px;
+            text-align: right;
+            font-style: italic;
+            border-top: 1px solid #ff7b9c80;
+            padding-top: 15px;
+            color: #ffb3c6;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Corazones que caen (infinitos) */
+        .falling-heart {
+            position: fixed;
+            top: -20px;
+            font-size: 1.7rem;
+            pointer-events: none;
+            z-index: 2000;
+            user-select: none;
+            animation: fallHeart linear forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 80, 120, 0.8));
+        }
+
+        @keyframes fallHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Burst inicial de corazones (explosión) */
+        .burst-heart {
+            position: fixed;
+            font-size: 2.2rem;
+            pointer-events: none;
+            z-index: 3000;
+            animation: burstFade 0.9s forwards;
+            filter: drop-shadow(0 0 6px #ff5c7c);
+        }
+
+        @keyframes burstFade {
+            0% {
+                transform: scale(0.3) rotate(-15deg);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(1.4) rotate(10deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.8) rotate(25deg);
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .letter-content::-webkit-scrollbar-track {
+            background: #1f1320;
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: #ff4d6d;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 550px) {
+            .greeting {
+                font-size: 1.7rem;
+            }
+            .sub {
+                font-size: 1rem;
+            }
+            .press-btn {
+                font-size: 1.4rem;
+                padding: 12px 20px;
+            }
+            .letter-content {
+                padding: 18px;
+            }
+            .cover-img {
+                max-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <!-- PORTADA con imagen y botón PRESS -->
+    <div class="cover" id="coverSection">
+        <div class="image-wrapper">
+            <img class="cover-img" src="https://i.postimg.cc/sDz6D9mw/Kaneki-and-Rize-Tokyo-Ghoul-12.jpg" alt="Kaneki y Rize - Tokyo Ghoul">
+        </div>
+        <div class="greeting">💗 para mi niña tikita 💗</div>
+        <div class="sub">💘 te amo sara 💘</div>
+        <button class="press-btn" id="openLetterBtn">💖 PRESS 💖</button>
+    </div>
+
+    <!-- Mensaje interno de la carta -->
+    <div class="letter-content" id="loveLetterMsg">
+        <p>Amorcito lindo, te escribo esto roto sin saber qué hacer, porque me duele el alma pensar que dudas de mí. Te amo demasiado, tanto que a veces siento que me quedo sin aire de solo imaginar perderte. Y de verdad, con todo lo que soy, te juro que nunca haría algo así. Nunca.</p>
+
+        <p>Sé que ahora no me tienes confianza, y lo entiendo. ¿Cómo no entenderte si te llenaron la cabeza de mentiras sobre mí? Debe ser un infierno estar en tu lugar, sin saber a quién creerle, con el corazón hecho un nudo y la cabeza llena de ruido. Si yo estuviera en tu lugar, probablemente también tendría miedo.</p>
+
+        <p>Pero por favor, te lo ruego, escúchame. Yo <strong>no</strong> soy esa persona que te describieron. Nada de lo que te dijeron va conmigo. Yo no hablo así, yo no actúo así, yo no lastimo así. Eres la persona que más he amado en toda mi vida. Jamás hablé de esas cosas, jamás se me cruzó por la mente hacerte daño. Me partiría en mil pedazos antes de verte llorar y saber que fue por mi culpa que yo te hice sentir mal.</p>
+
+        <p>De verdad te amo. Nunca, pero nunca dudes del amor que te tengo, aunque ahora todo esté oscuro y duela. Este amor no es de juego, no es de rato, no es de esos que se apagan con un problema. Es de esos que te marcan para siempre.</p>
+
+        <p>He hecho tantas cosas por ti, cambié partes de mí que ni yo creía que podía cambiar, peleé con mis fantasmas, me rompí y me volví a armar solo para ser alguien mejor para ti. Porque te amo como no tienes idea, como no te imaginas, como no alcanzan las palabras para explicarlo.</p>
+
+        <p>Si pudieras entrar un segundo a mi cabeza y ver todo lo que pienso de ti, si pudieras sentir por un segundo lo que mi corazón hace cuando escucha tu voz, entenderías que yo sería incapaz de traicionarte.</p>
+
+        <p>Si pudiera sacarme el corazón para que vieras lo que hay dentro, lo haría sin pensarlo. Ahí solo estás tú. Tu nombre, tu risa, tu voz, nuestro futuro.</p>
+
+        <p>No te pido que me perdones algo que no hice. Solo te pido que no me sueltes todavía. Que me dejes demostrarte con mi vida, con mis acciones, con cada día que pase, que todo lo que te dijeron es mentira. Déjame secar tus lágrimas aunque hoy sea yo quien las causó sin querer. Déjame ser el mismo que te abrazaba y te hacía sentir segura. No te pido que me creas de la noche a la mañana, solo te pido oportunidad de demostrarte con hechos que todo lo que te dijeron es mentira.</p>
+
+        <p>Me estoy muriendo por dentro de pensar que me ves como alguien malo. Y yo solo soy el mismo tonto que se enamoró de ti y que daría lo que fuera por verte sonreír otra vez.</p>
+
+        <p>Te amo, amorcito. Y te voy a seguir amando aunque no me creas, aunque te vayas, aunque decidas que ya no. Porque mi amor por ti no sabe de orgullo, no sabe de condiciones. Solo sabe que es tuyo y siempre lo será 💘</p>
+        <div class="firma">💗 nunca dudes del amor que te tengo 💗</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const coverDiv = document.getElementById('coverSection');
+        const letterDiv = document.getElementById('loveLetterMsg');
+        const openBtn = document.getElementById('openLetterBtn');
+        
+        let rainInterval = null;      // Intervalo de la lluvia infinita
+        let hasBeenClicked = false;
+
+        // Crear explosión de corazones (burst inicial)
+        function createBurstHearts(quantity = 80) {
+            const heartSymbols = ['❤️', '💖', '💗', '💓', '💘', '💝', '🧡', '❣️', '💕', '💞', '🌸', '✨', '❤️‍🔥'];
+            for (let i = 0; i < quantity; i++) {
+                const heart = document.createElement('div');
+                const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.innerText = randomHeart;
+                heart.classList.add('burst-heart');
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                const randSize = 1.2 + Math.random() * 2.2;
+                heart.style.fontSize = randSize + 'rem';
+                heart.style.animationDelay = (Math.random() * 0.3) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => {
+                    if (heart && heart.remove) heart.remove();
+                }, 1100);
+            }
+        }
+
+        // LLUVIA INFINITA (nunca se detiene)
+        function startInfiniteFallingHearts() {
+            if (rainInterval) clearInterval(rainInterval);
+            rainInterval = setInterval(() => {
+                const heartDiv = document.createElement('div');
+                const heartVariants = ['❤️', '💖', '💗', '💓', '💘', '💝', '🧡', '❤️‍🔥', '❣️', '💕'];
+                const randomHeart = heartVariants[Math.floor(Math.random() * heartVariants.length)];
+                heartDiv.innerText = randomHeart;
+                heartDiv.classList.add('falling-heart');
+                heartDiv.style.left = Math.random() * 100 + '%';
+                const fallDuration = 2.5 + Math.random() * 4;
+                heartDiv.style.animationDuration = fallDuration + 's';
+                const sizeHeart = 1.2 + Math.random() * 2;
+                heartDiv.style.fontSize = sizeHeart + 'rem';
+                document.body.appendChild(heartDiv);
+                setTimeout(() => {
+                    if (heartDiv && heartDiv.remove) heartDiv.remove();
+                }, (fallDuration * 1000) + 200);
+            }, 190); // cada ~190ms un nuevo corazón
+        }
+
+        // Evento principal del botón "PRESS"
+        openBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (hasBeenClicked) return;
+            hasBeenClicked = true;
+            
+            // 1. Efecto explosión de corazones en toda la pantalla
+            createBurstHearts(90);
+            
+            // 2. Iniciar lluvia infinita (nunca para)
+            startInfiniteFallingHearts();
+            
+            // 3. Pequeña vibración si es posible (sutil)
+            if (navigator.vibrate) navigator.vibrate(70);
+            
+            // 4. Mostrar la carta después de un breve instante mágico
+            setTimeout(() => {
+                coverDiv.style.transition = "opacity 0.5s ease, transform 0.4s";
+                coverDiv.style.opacity = "0";
+                coverDiv.style.transform = "scale(0.96)";
+                setTimeout(() => {
+                    coverDiv.classList.add('hidden');
+                    coverDiv.style.display = 'none';
+                    letterDiv.classList.add('show');
+                    letterDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 400);
+            }, 1300);
+        });
+        
+        // Estilo adicional para el botón (efecto de luz)
+        const styleExtra = document.createElement('style');
+        styleExtra.innerHTML = `
+            .press-btn {
+                position: relative;
+                overflow: hidden;
+            }
+            .press-btn:after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                background: rgba(255,255,240,0.5);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                transition: width 0.4s, height 0.4s;
+            }
+            .press-btn:active:after {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+                transition: 0s;
+            }
+        `;
+        document.head.appendChild(styleExtra);
+    })();
+</script>
+</body>
+</html>
